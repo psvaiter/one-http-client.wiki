@@ -1,0 +1,3 @@
+- Implement async methods
+- Handle date format on serialization/deserialization
+- Check if exceptions follow the naming strategy
