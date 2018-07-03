@@ -1,3 +1,3 @@
-- Implement async methods
+- Implement logging through injectable logger
 - Handle date format on serialization/deserialization
 - Check if exceptions follow the naming strategy
