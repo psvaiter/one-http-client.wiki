@@ -48,7 +48,7 @@ This elapsed time is the most accurate time as possible as it's measured around 
 Though if you take your own measure around a public method of OneHttpClient you will experience slightly higher times, as it takes into account the (yet very low) overhead added by this package.
 Prefer to use the provided elapsed time instead.
 
-> The overhead is approx. 1ms (without de/serialization).
+> The overhead is usually < 1ms (without de/serialization).
 
 ### Guide number
 
