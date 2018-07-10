@@ -1,6 +1,6 @@
 **OneHttpClient** provides logging of the following events of an HTTP request:
-- `Request starting` - Just before starting the request
-- `Request finished` - Just after the request is complete
+- `Request starting` - Right before starting the request
+- `Request finished` - Right after the response has arrived completely
 
 ### Usage
 The `HttpService` ctor accepts an optional logger component. The logger must implement the Microsoft `ILogger` interface and you can pass it manually or let a DI container inject it automatically. ASP.NET Core apps are ready for dependency injection and you just need to add the logger and `OneHttpClient.HttpService` to service collection.
