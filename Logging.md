@@ -1,0 +1,50 @@
+**OneHttpClient** provides logging of the following events of an HTTP request:
+- `Request starting` - Just before starting the request
+- `Request finished` - Just after the request is complete
+
+### Usage
+The `HttpService` ctor accepts an optional logger component. The logger must implement the Microsoft `ILogger` interface and you can pass it manually or let a DI container inject it automatically. ASP.NET Core apps are ready for dependency injection and you just need to add the logger and `OneHttpClient.HttpService` to service collection.
+
+### Semantic logging
+
+Expect the following fields for `Request starting`:
+- `GuideNumber`
+- `HttpMethod`
+- `RequestUri`
+
+Expect the following fields for `Request finished`:
+- `GuideNumber`
+- `ElapsedMilliseconds`
+- `StatusCode`
+
+> The overhead created by OneHttpClient is surely NOT included in the elapsed time measured.
+
+### Guide number
+
+When making multiple requests in a short period of time, you may get lost trying to figure out which request a specific elapsed time belongs tp. The guide number is a 6-character random string that will help you with that. Its only purpose is to link the request to the corresponding response.
+
+See the example below. The code is making five requests in parallel to a [fake online REST API](https://jsonplaceholder.typicode.com/). There's a high chance that the log entries get interleaved.
+```
+Task.WaitAll(
+    _http.Get("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.Post("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.Put("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.Patch("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.Delete("https://jsonplaceholder.typicode.com/posts/1")
+);
+```
+`_http` is a field of type `OneHttpClient.IHttpService`.
+
+See the result out of a real run.
+```
+2018-07-10 00:16:22.7939 | INFO | OneHttpClient.HttpService | Request 68F943 starting GET https://jsonplaceholder.typicode.com/posts/1 
+2018-07-10 00:16:22.7939 | INFO | OneHttpClient.HttpService | Request 7E3129 starting POST https://jsonplaceholder.typicode.com/posts/1 
+2018-07-10 00:16:22.7939 | INFO | OneHttpClient.HttpService | Request 835C81 starting PUT https://jsonplaceholder.typicode.com/posts/1 
+2018-07-10 00:16:22.7939 | INFO | OneHttpClient.HttpService | Request 9AF9D1 starting PATCH https://jsonplaceholder.typicode.com/posts/1 
+2018-07-10 00:16:22.7939 | INFO | OneHttpClient.HttpService | Request 54E3DD starting DELETE https://jsonplaceholder.typicode.com/posts/1 
+2018-07-10 00:16:22.9059 | INFO | OneHttpClient.HttpService | Request 68F943 finished in 111.2822 ms [200] 
+2018-07-10 00:16:23.0490 | INFO | OneHttpClient.HttpService | Request 7E3129 finished in 253.8469 ms [404] 
+2018-07-10 00:16:23.6556 | INFO | OneHttpClient.HttpService | Request 54E3DD finished in 859.0252 ms [200] 
+2018-07-10 00:16:23.9332 | INFO | OneHttpClient.HttpService | Request 835C81 finished in 1137.6146 ms [200] 
+2018-07-10 00:16:23.9332 | INFO | OneHttpClient.HttpService | Request 9AF9D1 finished in 1138.0379 ms [200] 
+```
