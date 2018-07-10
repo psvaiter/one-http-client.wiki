@@ -1,3 +1,2 @@
-- Implement logging through injectable logger (what about sensitive data)
 - Handle date format on serialization/deserialization
 - Check if exceptions follow the naming strategy
