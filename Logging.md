@@ -44,7 +44,11 @@ Expect the following fields for `Request finished`:
 
 **OneHttpClient** provides the elapsed time of a request in log messages, log structured data and timeout exceptions.
 
-> The low overhead created by OneHttpClient is certainly **NOT** included in the elapsed time measured.
+This elapsed time is the most accurate time as possible as it's measured around the real call made by HttpClient from .NET.
+Though if you take your own measure around a public method of OneHttpClient you will experience slightly higher times, as it takes into account the (yet very low) overhead added by this package.
+Prefer to use the provided elapsed time instead.
+
+> The overhead is approx. 1ms (without de/serialization).
 
 ### Guide number
 
