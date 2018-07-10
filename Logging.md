@@ -42,9 +42,9 @@ Expect the following fields for `Request finished`:
 
 ### Elapsed time
 
-**OneHttpClient** provides information about the elapsed time of a request in log messages, log structured data and timeout exceptions.
+**OneHttpClient** provides the elapsed time of a request in log messages, log structured data and timeout exceptions.
 
-This elapsed time has the minimum overhead possible. The overhead created by OneHttpClient is surely NOT included in the elapsed time measured.
+> The low overhead created by OneHttpClient is certainly **NOT** included in the elapsed time measured.
 
 ### Guide number
 
