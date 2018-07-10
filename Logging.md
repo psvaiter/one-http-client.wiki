@@ -52,7 +52,11 @@ Expect the following fields for `Request finished`:
 - `ElapsedMilliseconds`
 - `StatusCode`
 
-> The overhead created by OneHttpClient is surely NOT included in the elapsed time measured.
+### Elapsed time
+
+**OneHttpClient** provides information about the elapsed time of a request in log messages, log structured data and exceptions.
+
+This time has the minimum overhead possible. The overhead created by OneHttpClient is surely NOT included in the elapsed time measured.
 
 ### Guide number
 
