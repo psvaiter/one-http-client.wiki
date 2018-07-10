@@ -39,14 +39,6 @@ private static IWebHost BuildWebHost()
     return webHost;
 }
 ```
-NLog also allows you to do it through configuration file with more flexibility. See more [here](https://github.com/nlog/nlog/wiki/Filtering-log-messages).
-```xml
-<rules>
-  <!-- Ignore events that are written to a logger which starts with "OneHttpClient." -->
-  <!-- Note that writeTo= is not specified -->
-  <logger name="OneHttpClient.*" minlevel="Trace" final="true" />
-</rules>
-```
 
 ## Semantic logging
 
