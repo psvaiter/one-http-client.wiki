@@ -21,7 +21,7 @@ Expect the following fields for `Request finished`:
 
 ### Guide number
 
-When making multiple requests in a short period of time, you may get lost trying to figure out which request a specific elapsed time belongs tp. The guide number is a 6-character random string that will help you with that. Its only purpose is to link the request to the corresponding response.
+When making multiple requests in a short period of time, you may get lost trying to figure out which request a specific elapsed time belongs to. The guide number is a 6-character random string that will help you with that. Its only purpose is to link the request to the corresponding response.
 
 See the example below. The code is making five requests in parallel to a [fake online REST API](https://jsonplaceholder.typicode.com/). There's a high chance that the log entries get interleaved.
 ```
@@ -48,3 +48,4 @@ See the result out of a real run.
 2018-07-10 00:16:23.9332 | INFO | OneHttpClient.HttpService | Request 835C81 finished in 1137.6146 ms [200] 
 2018-07-10 00:16:23.9332 | INFO | OneHttpClient.HttpService | Request 9AF9D1 finished in 1138.0379 ms [200] 
 ```
+Without the guide number, would you be sure the 404 response belongs to the second request made (POST)? 😉 
