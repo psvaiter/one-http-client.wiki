@@ -5,19 +5,7 @@
 ## Usage
 The `HttpService` ctor accepts an optional logger component. The logger must implement the Microsoft `ILogger` interface and you can pass it manually or let a DI container inject it automatically.
 
-ASP.NET Core apps are ready for dependency injection and you just need to add the logger and `OneHttpClient.HttpService` to the service collection. The example below shows how you should do it in your `ConfigureServices` method.
-```csharp
-public void ConfigureServices(IServiceCollection services)
-{
-    // stuff here
-
-    services.AddSingleton<IHttpService, HttpService>();
-
-    // more stuff here
-}
-```
-
-### Disabling logging output from OneHttpClient
+**Want to disable logging output from OneHttpClient?**
 
 Filter out the category `OneHttpClient.HttpService` in the logging configuration. The way you do this may be different depending on how you configure the log in your application.
 
@@ -54,9 +42,9 @@ Expect the following fields for `Request finished`:
 
 ### Elapsed time
 
-**OneHttpClient** provides information about the elapsed time of a request in log messages, log structured data and exceptions.
+**OneHttpClient** provides information about the elapsed time of a request in log messages, log structured data and timeout exceptions.
 
-This time has the minimum overhead possible. The overhead created by OneHttpClient is surely NOT included in the elapsed time measured.
+This elapsed time has the minimum overhead possible. The overhead created by OneHttpClient is surely NOT included in the elapsed time measured.
 
 ### Guide number
 
