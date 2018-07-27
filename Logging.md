@@ -42,7 +42,7 @@ Expect the following fields for `Request finished`:
 
 ### Elapsed time
 
-**OneHttpClient** provides the elapsed time of a request in log messages, log structured data and timeout exceptions.
+**OneHttpClient** provides the elapsed time of a request in log messages, in log structured data and in timeout exceptions.
 
 This elapsed time is the most accurate time as possible as it's measured around the real call made by HttpClient from .NET.
 Though if you take your own measure around a public method of OneHttpClient you will experience slightly higher times, as it takes into account the (yet very low) overhead added by this package.
@@ -57,11 +57,11 @@ When making multiple requests in a short period of time, you may get lost trying
 See the example below. The code is making five requests in parallel to a [fake online REST API](https://jsonplaceholder.typicode.com/). There's a high chance that the log entries get interleaved.
 ```csharp
 Task.WaitAll(
-    _http.Get("https://jsonplaceholder.typicode.com/posts/1"),
-    _http.Post("https://jsonplaceholder.typicode.com/posts/1"),
-    _http.Put("https://jsonplaceholder.typicode.com/posts/1"),
-    _http.Patch("https://jsonplaceholder.typicode.com/posts/1"),
-    _http.Delete("https://jsonplaceholder.typicode.com/posts/1")
+    _http.GetAsync("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.PostAsync("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.PutAsync("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.PatchAsync("https://jsonplaceholder.typicode.com/posts/1"),
+    _http.DeleteAsync("https://jsonplaceholder.typicode.com/posts/1")
 );
 ```
 `_http` is a field of type `OneHttpClient.IHttpService`.
