@@ -1,8 +1,8 @@
 Welcome to the **OneHttpClient** wiki!
 
-See in [Benefits](../Benefits) the technical details that made me build this package.  
-There's a [Logging](../Logging) section so you can see how you can take advantage of it.  
-I also sketched a [Roadmap](../Roadmap) of what I have in mind in order to enhance it a little bit.
+See in [[Benefits]] the technical details that made me build this package.  
+There's a [[Logging]] section so you can see how you can take advantage of it.  
+I also sketched a [[Roadmap]] of what I have in mind in order to enhance it a little bit.
 
 ### Acknowledgments
 
