@@ -2,13 +2,13 @@ This package is designed to deliver some benefits to the developer and applicati
 
 ## Correct use of HttpClient
 
-The .NET HttpClient is supposed to be reused across your code, that's why it provides a `BaseAddress`, a default `Timeout`, a `DefaultRequestHeaders`, etc. Still most people use it incorrectly, with `using` block that triggers a Dispose() at the end. That may be responsible for socket exhaustion in your production server.
+The .NET HttpClient is supposed to be reused across your code, that's why it provides a `BaseAddress`, a default `Timeout`, a `DefaultRequestHeaders`, etc. Creating a new connection is an expensive process. Still most people use it incorrectly, with `using` block that triggers a Dispose() at the end. That may be responsible for socket exhaustion in your production server.
 
-This one makes the same .NET HttpClient static and readonly, so you can't touch it.
+This package makes the .NET HttpClient static and private, so you can't touch it.
 
 ### It honors DNS changes
 
-When making HttpClient static it's very likely it will not close active connections on constant load servers. By constant load I mean that at least once in a minute there's a request arriving in you app. The idle timeout is usually greater than that, what makes that time short enough to consider as active a previous established connection. _(Creating a new connection is an expensive process, though connections should be reused.)_
+When making HttpClient static it's very likely it will not close active connections on constant load servers. By constant load I mean that at least once in a minute there's a request arriving in you app. The idle timeout is usually greater than that, what makes that time short enough to consider as active a previously established connection.
 
 You may be asking: What's the problem with that?  
 The problem is that **if the connection is never closed**, DNS changes are not honoured. If a service you're consuming changes its IP address, you are not told about that. It's "your" job to lookup the new IP address.
